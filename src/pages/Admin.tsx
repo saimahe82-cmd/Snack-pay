@@ -75,7 +75,7 @@ const Admin = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center gradient-hero">
+      <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
@@ -102,7 +102,7 @@ const Admin = () => {
               <Package className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h1 className="font-heading font-bold text-lg">SnackHub Admin</h1>
+              <h1 className="font-heading font-semibold text-lg">SnackHub Admin</h1>
               <p className="text-xs text-muted-foreground">{user.email}</p>
             </div>
           </div>
@@ -138,7 +138,7 @@ const Admin = () => {
                 <DollarSign className="w-4 h-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">₹{totalRevenue.toFixed(0)}</div>
+                <div className="text-2xl font-semibold">₹{totalRevenue.toFixed(0)}</div>
               </CardContent>
             </Card>
           </motion.div>
@@ -156,7 +156,7 @@ const Admin = () => {
                 <Package className="w-4 h-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{totalOrders}</div>
+                <div className="text-2xl font-semibold">{totalOrders}</div>
               </CardContent>
             </Card>
           </motion.div>
@@ -174,7 +174,7 @@ const Admin = () => {
                 <Clock className="w-4 h-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">{todayOrders}</div>
+                <div className="text-2xl font-semibold">{todayOrders}</div>
               </CardContent>
             </Card>
           </motion.div>
@@ -192,7 +192,7 @@ const Admin = () => {
                 <TrendingUp className="w-4 h-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">₹{avgOrderValue.toFixed(0)}</div>
+                <div className="text-2xl font-semibold">₹{avgOrderValue.toFixed(0)}</div>
               </CardContent>
             </Card>
           </motion.div>

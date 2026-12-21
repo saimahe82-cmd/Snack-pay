@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
 
 @layer base {
   :root {
@@ -15,7 +15,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 24 10% 15%;
 
-    --primary: 24 95% 53%;
+    /* darkened so white text on it and orange text on light both reach 4.5:1 */
+    --primary: 24 90% 34%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 40 30% 94%;
@@ -24,10 +25,12 @@
     --muted: 40 20% 92%;
     --muted-foreground: 24 10% 45%;
 
-    --accent: 45 93% 58%;
+    /* neutral raised surface, so the only accent on screen is --primary */
+    --accent: 40 30% 94%;
     --accent-foreground: 24 10% 15%;
 
-    --success: 142 71% 45%;
+    /* darker than the icon green so it passes 4.5:1 as text on light */
+    --success: 142 60% 32%;
     --success-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -35,19 +38,15 @@
 
     --border: 32 20% 88%;
     --input: 32 20% 88%;
-    --ring: 24 95% 53%;
+    --ring: 24 90% 34%;
 
-    --radius: 1rem;
+    --radius: 0.75rem;
 
     --font-heading: 'Space Grotesk', sans-serif;
     --font-body: 'Nunito', sans-serif;
 
     --shadow-card: 0 4px 20px -4px hsl(24 30% 20% / 0.08);
     --shadow-card-hover: 0 8px 30px -4px hsl(24 30% 20% / 0.15);
-    --shadow-button: 0 4px 14px -2px hsl(24 95% 53% / 0.4);
-
-    --gradient-warm: linear-gradient(135deg, hsl(24 95% 53%) 0%, hsl(40 95% 55%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(40 33% 98%) 0%, hsl(35 40% 95%) 100%);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -56,7 +55,7 @@
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 24 95% 53%;
+    --sidebar-ring: 24 90% 34%;
   }
 
   .dark {
@@ -78,8 +77,8 @@
     --muted: 24 10% 18%;
     --muted-foreground: 40 10% 60%;
 
-    --accent: 45 93% 58%;
-    --accent-foreground: 24 10% 10%;
+    --accent: 24 10% 20%;
+    --accent-foreground: 40 20% 95%;
 
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
@@ -114,26 +113,19 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
   }
+
+  /* one stroke weight for every lucide icon */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
 }
 
 @layer utilities {
-  .gradient-warm {
-    background: var(--gradient-warm);
-  }
-
-  .gradient-hero {
-    background: var(--gradient-hero);
-  }
-
   .shadow-card {
     box-shadow: var(--shadow-card);
   }
 
   .shadow-card-hover {
     box-shadow: var(--shadow-card-hover);
-  }
-
-  .shadow-button {
-    box-shadow: var(--shadow-button);
   }
 }

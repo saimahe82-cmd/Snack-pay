@@ -78,7 +78,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen gradient-hero">
+    <div className="min-h-screen">
       <Header />
 
       <main className="container max-w-6xl mx-auto px-4 py-6">
@@ -105,19 +105,15 @@ const Index = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             >
-              {/* Hero Section */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center mb-8"
-              >
-                <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-2">
-                  Pick Your Favorites 🍿
+              {/* Page header */}
+              <div className="mb-8">
+                <h2 className="text-3xl md:text-4xl font-heading font-medium text-foreground mb-2">
+                  Pick your snacks
                 </h2>
                 <p className="text-muted-foreground">
                   Select snacks, pay instantly, and get your QR bill
                 </p>
-              </motion.div>
+              </div>
 
               <div className="grid lg:grid-cols-3 gap-6">
                 {/* Snacks Grid */}
@@ -127,27 +123,22 @@ const Index = () => {
                     onCategoryChange={setActiveCategory}
                   />
 
-                  <motion.div
-                    layout
-                    className="grid grid-cols-2 md:grid-cols-3 gap-4"
-                  >
-                    <AnimatePresence mode="popLayout">
-                      {filteredSnacks.map((snack) => (
-                        <SnackCard
-                          key={snack.id}
-                          snack={snack}
-                          quantity={cart[snack.id] || 0}
-                          onAdd={() => handleAddToCart(snack.id)}
-                          onRemove={() => handleRemoveFromCart(snack.id)}
-                        />
-                      ))}
-                    </AnimatePresence>
-                  </motion.div>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {filteredSnacks.map((snack) => (
+                      <SnackCard
+                        key={snack.id}
+                        snack={snack}
+                        quantity={cart[snack.id] || 0}
+                        onAdd={() => handleAddToCart(snack.id)}
+                        onRemove={() => handleRemoveFromCart(snack.id)}
+                      />
+                    ))}
+                  </div>
                 </div>
 
                 {/* Cart Sidebar */}
                 <div className="lg:col-span-1">
-                  <div className="sticky top-24">
+                  <div className="sticky top-20">
                     <Cart
                       items={cartItems}
                       onUpdateQuantity={handleUpdateQuantity}

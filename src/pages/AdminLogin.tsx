@@ -33,7 +33,7 @@ const AdminLogin = () => {
         const { error } = await signUp(email, password);
         if (error) throw error;
         toast({
-          title: "Account created!",
+          title: "Account created",
           description: "Please wait for admin access to be granted.",
         });
       } else {
@@ -54,7 +54,7 @@ const AdminLogin = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center gradient-hero">
+      <div className="min-h-screen flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
@@ -62,7 +62,7 @@ const AdminLogin = () => {
 
   if (user && !isAdmin) {
     return (
-      <div className="min-h-screen flex items-center justify-center gradient-hero p-4">
+      <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <ShieldCheck className="w-12 h-12 mx-auto text-muted-foreground mb-2" />
@@ -86,7 +86,7 @@ const AdminLogin = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center gradient-hero p-4">
+    <div className="min-h-screen flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
