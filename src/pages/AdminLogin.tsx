@@ -41,10 +41,10 @@ const AdminLogin = () => {
         if (error) throw error;
         // Auth state change will handle redirect
       }
-    } catch (error: any) {
+    } catch (error) {
       toast({
         title: "Error",
-        description: error.message,
+        description: error instanceof Error ? error.message : "Something went wrong",
         variant: "destructive",
       });
     } finally {

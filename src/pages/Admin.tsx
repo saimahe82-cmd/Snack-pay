@@ -237,7 +237,7 @@ const Admin = () => {
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-wrap gap-1">
-                            {(order.items as any[]).map((item, i) => (
+                            {(order.items ?? []).map((item, i) => (
                               <Badge key={i} variant="secondary" className="text-xs">
                                 {item.name} x{item.quantity}
                               </Badge>

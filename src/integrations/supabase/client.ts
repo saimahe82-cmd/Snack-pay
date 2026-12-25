@@ -4,7 +4,8 @@ const BASE: string = (import.meta.env.VITE_API_URL as string | undefined) || "";
 
 const TOKEN_KEY = "snackhub-token";
 
-type Session = { access_token: string; user: { id: string; email: string } } | null;
+export type User = { id: string; email: string };
+export type Session = { access_token: string; user: User } | null;
 type ApiError = { message: string } | null;
 
 type Listener = (event: string, session: Session) => void;
@@ -24,8 +25,8 @@ const setSession = (session: Session) => {
   emit(session ? "SIGNED_IN" : "SIGNED_OUT", session);
 };
 
-// Fetch with auth attached; throws { message } on non-2xx.
-async function api(path: string, init?: RequestInit): Promise<any> {
+// Fetch with auth attached; throws Error on non-2xx.
+async function api<T = Record<string, unknown>>(path: string, init?: RequestInit): Promise<T> {
   const token = getToken();
   const res = await fetch(BASE + path, {
     ...init,
@@ -37,8 +38,18 @@ async function api(path: string, init?: RequestInit): Promise<any> {
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `Request failed (${res.status})`);
-  return body;
+  return body as T;
 }
+
+type QueryResult = { data: unknown; error: ApiError };
+type QueryBuilder = PromiseLike<QueryResult> & {
+  select: (columns?: string) => QueryBuilder;
+  insert: (row: Record<string, unknown>) => QueryBuilder;
+  eq: (column: string, value: unknown) => QueryBuilder;
+  order: (column: string, opts?: { ascending?: boolean }) => QueryBuilder;
+  limit: (n: number) => QueryBuilder;
+  maybeSingle: () => QueryBuilder;
+};
 
 // Query builder: only the chains this app uses.
 function from(table: string) {
@@ -50,10 +61,10 @@ function from(table: string) {
     insert: null as Record<string, unknown> | null,
   };
 
-  const exec = async (): Promise<{ data: any; error: ApiError }> => {
+  const exec = async (): Promise<QueryResult> => {
     try {
       if (state.insert) {
-        const data = await api(`/api/${table}`, {
+        const data = await api("/api/" + table, {
           method: "POST",
           body: JSON.stringify(state.insert),
         });
@@ -66,25 +77,26 @@ function from(table: string) {
         qs.set("ascending", String(state.order.ascending));
       }
       if (state.limit != null) qs.set("limit", String(state.limit));
-      const rows = await api(`/api/${table}?${qs}`);
+      const rows = await api<unknown[]>(`/api/${table}?${qs}`);
       return { data: state.single ? rows[0] ?? null : rows, error: null };
     } catch (err) {
       return {
         data: state.single ? null : [],
         error: { message: (err as Error)?.message || "Request failed" },
-      };    }
+      };
+    }
   };
 
-  const builder: any = {
+  const builder: QueryBuilder = {
     select: () => builder,
-    insert: (row: Record<string, unknown>) => ((state.insert = row), builder),
-    eq: (column: string, value: unknown) => (state.filters.push([column, String(value)]), builder),
-    order: (column: string, opts?: { ascending?: boolean }) => (
+    insert: (row) => ((state.insert = row), builder),
+    eq: (column, value) => (state.filters.push([column, String(value)]), builder),
+    order: (column, opts) => (
       (state.order = { column, ascending: opts?.ascending ?? true }), builder
     ),
-    limit: (n: number) => ((state.limit = n), builder),
+    limit: (n) => ((state.limit = n), builder),
     maybeSingle: () => ((state.single = true), builder),
-    then: (onFulfilled?: any, onRejected?: any) => exec().then(onFulfilled, onRejected),
+    then: (onFulfilled, onRejected) => exec().then(onFulfilled, onRejected),
   };
   return builder;
 }
@@ -92,13 +104,13 @@ function from(table: string) {
 const auth = {
   onAuthStateChange(callback: Listener) {
     listeners.add(callback);
-    return { data: { subscription: { unsubscribe: () => listeners.delete(callback) } } };
+    return { data: { subscription: { unsubscribe: () => { listeners.delete(callback); } } } };
   },
 
   async getSession(): Promise<{ data: { session: Session } }> {
     if (!getToken()) return { data: { session: null } };
     try {
-      const { session } = await api("/api/auth/session");
+      const { session } = await api<{ session: Session }>("/api/auth/session");
       if (!session) setSession(null);
       else currentSession = { ...session, access_token: getToken() as string };
       return { data: { session: currentSession } };
@@ -110,7 +122,7 @@ const auth = {
 
   async signInWithPassword({ email, password }: { email: string; password: string }) {
     try {
-      const { session } = await api("/api/auth/login", {
+      const { session } = await api<{ session: Session }>("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
@@ -123,7 +135,7 @@ const auth = {
 
   async signUp({ email, password }: { email: string; password: string }) {
     try {
-      const { session } = await api("/api/auth/signup", {
+      const { session } = await api<{ session: Session }>("/api/auth/signup", {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });

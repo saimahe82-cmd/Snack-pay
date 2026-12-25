@@ -59,11 +59,12 @@ export const getOrderByTransactionId = async (transactionId: string): Promise<Or
 
   if (!data) return null;
 
+  const row = data as OrderData & { transaction_id: string; payment_method: string };
   return {
-    transactionId: data.transaction_id,
-    paymentMethod: data.payment_method,
-    total: Number(data.total),
-    items: data.items as OrderData["items"],
+    transactionId: row.transaction_id,
+    paymentMethod: row.payment_method,
+    total: Number(row.total),
+    items: row.items,
   };
 };
 
@@ -79,5 +80,5 @@ export const getRecentOrders = async (limit = 10) => {
     return [];
   }
 
-  return data;
+  return data as OrderData[];
 };
